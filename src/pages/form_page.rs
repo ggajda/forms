@@ -23,37 +23,12 @@ pub async fn form(cx: &Cx) -> Result<impl View> {
                 card_description("Form playground")
             )
 
-            <form x-data="{ invalid_field: false }" @submit.prevent="submit()">
-                // x-data=r"{
-                //     firstname: '',
-                //     lastname: '',
-                //     zip: '',
-                //     email: '',
-                //     errors: {},
-
-                //     validate() {
-                //         this.errors = {};
-
-                //         if (this.firstname.trim().length < 3)
-                //             this.errors.name = 'Imię musi mieć minimum 3 znaki';
-
-                //         if (this.lastname.trim().length < 3)
-                //             this.errors.surname = 'Nazwisko musi mieć minimum 3 znaki';
-
-                //         if (!/^\d{5}$/.test(this.zip))
-                //             this.errors.nip = 'NIP musi zawierać 10 cyfr';
-
-                //         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email))
-                //             this.errors.email = 'Niepoprawny adres e-mail';
-
-                //         return Object.keys(this.errors).length === 0;
-                //     }
-                //     submit() {
-                //         if (!this.validate()) return;
-
-                //         alert('Formularz poprawny!');
-                //     }
-                // }"
+            <form
+                novalidate=""
+                hx-post="/users/create"
+                hx-target="#result"
+                hx-confirm=""
+            >
                 card_content(
                     field_set(
                         field_legend("Person data")
@@ -81,11 +56,13 @@ pub async fn form(cx: &Cx) -> Result<impl View> {
                 card_footer(
                     attrs: attributes! { class="flex justify-end" },
                     button(
-                        attrs: attributes! { id="submit_btn" type="submit" disabled="" },
+                        attrs: attributes! { id="submit_btn" type="submit" },
                         "Submit"
                     )
                 )
             </form>
+            //</div>
+            <div id="result"></div>
         )
     })
 }

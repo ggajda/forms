@@ -37,9 +37,12 @@ pub async fn field_cs(
     #[default] pattern: &'static str,
     #[default] error_msg: &'static str,
 ) -> Result<impl View> {
+    let id_error = format!("{}_error", id);
+
     Ok(view! {
         field_group(
             field(
+                attrs: attributes! { x-data="{valid: true}" },
                 field_label(attrs: attributes! { for=(id) }, (format!("{}:", label)))
                 input(
                     attrs: attributes! {
@@ -47,8 +50,11 @@ pub async fn field_cs(
                         name=(id)
                         type=(input_type.value())
                         pattern=(pattern)
-                        x-on:input="invalid_field = validate($el.pattern, $el.value)" //x-on:input="if (invalid_field) invalid_field = validate($el.pattern, $el.value)"
-                        //x-on:blur="invalid_field = validate($el.pattern, $el.value)"
+                        x-on:input=(format!(
+                            "valid = validate('{}', $el.pattern, $el.value, '{}')",
+                            id_error,
+                            error_msg,
+                        ))
                     }
                 )
                 if !description.is_empty() {
@@ -59,11 +65,11 @@ pub async fn field_cs(
                 }
                 field_error(
                     attrs: attributes! {
-                        x-show="invalid_field"
+                        id=(id_error)
+                        x-show="!valid"
                         x-transition=""
                         class="text-red-600 text-xs"
-                    },
-                    (error_msg)
+                    }
                 )
             )
         )
