@@ -50,11 +50,8 @@ pub async fn field_cs(
                         name=(id)
                         type=(input_type.value())
                         pattern=(pattern)
-                        x-on:input=(format!(
-                            "valid = validate('{}', $el.pattern, $el.value, '{}')",
-                            id_error,
-                            error_msg,
-                        ))
+                        title=(error_msg)
+                        x-on:input=("valid = validate($el.id)")
                     }
                 )
                 if !description.is_empty() {
@@ -66,7 +63,7 @@ pub async fn field_cs(
                 field_error(
                     attrs: attributes! {
                         id=(id_error)
-                        x-show="!valid"
+                        x-show="true"
                         x-transition=""
                         class="text-red-600 text-xs"
                     }

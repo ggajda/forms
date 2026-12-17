@@ -24,10 +24,11 @@ pub async fn form(cx: &Cx) -> Result<impl View> {
             )
 
             <form
+                id="mainForm"
                 novalidate=""
                 hx-post="/users/create"
                 hx-target="#result"
-                hx-confirm=""
+                hx-on:htmx:before-request="if (!validateForm()) event.preventDefault()"
             >
                 card_content(
                     field_set(
@@ -61,7 +62,6 @@ pub async fn form(cx: &Cx) -> Result<impl View> {
                     )
                 )
             </form>
-            //</div>
             <div id="result"></div>
         )
     })
