@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
 tokio = { version = "1.51.1", features = ["macros", "rt-multi-thread"] }
 topcoat = { version = "0.12.1", default-features = false, features = ["asset", "discover", "font-fontsource", "icon-iconify", "router", "serve", "tailwind", "ui", "view"] }
 

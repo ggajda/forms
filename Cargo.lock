@@ -342,6 +342,7 @@ dependencies = [
 name = "forms"
 version = "0.1.0"
 dependencies = [
+ "serde",
  "tokio",
  "topcoat",
 ]
