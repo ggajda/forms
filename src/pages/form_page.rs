@@ -24,6 +24,7 @@ pub async fn form(cx: &Cx) -> Result<impl View> {
             )
 
             <form
+                //id="result"
                 id="mainForm"
                 novalidate=""
                 hx-post="/api/form"
